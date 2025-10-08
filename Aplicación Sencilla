@@ -1,0 +1,23 @@
+package ClasesYObjetos;
+
+import javax.swing.JOptionPane; //Clase externa como libreria para poder usar JOptionPane.
+
+public class Carro {
+    //Atributos
+    String color;
+    String marca;
+    int km;
+    
+    //Metodos
+    public static void main(String [] args){
+        Carro carro1 = new Carro();
+        
+        carro1.color = JOptionPane.showInputDialog("Ingrese el color del carro");
+        carro1.marca = JOptionPane.showInputDialog("Ingrese la marca del carro");
+        carro1.km = Integer.parseInt(JOptionPane.showInputDialog("Ingrese el kilometraje"));
+        
+        System.out.println("El color del carro 1 es: "+carro1.color);
+        System.out.println("La marca del carro 1 es: "+carro1.marca);
+        System.out.println("El kilomeraje del carro es: "+carro1.km);
+    }
+}
