@@ -1,0 +1,1105 @@
+#include <iostream>
+#include <conio.h>
+#include <math.h>
+#include <iomanip>
+
+using namespace std;
+
+const int M = 10, N = 10;
+const int MC = 4, NC = 4;
+
+const float pi = 3.1416;
+float puntosABC[20], angulo;
+float matrizQuaterniones[4][4] = { 0 };
+char numMatriz[40];
+int cantidad;
+float puntos[4][4][10] = { 0 };
+
+void llenarMatriz(int matriz[M][N], int m, int n)
+{
+	for (int i = 0; i < m; i++)
+	{
+		for (int j = 0; j < n; j++)
+		{
+			cout << " [" << i << "][" << j << "] "; cin >> matriz[i][j];
+		}
+	}
+}
+
+void sumaMatriz(int a[M][N], int b[M][N], int c[M][N], int m, int n)
+{
+	for (int i = 0; i < m; i++)
+	{
+		for (int j = 0; j < n; j++)
+		{
+			c[i][j] = a[i][j] + b[i][j];
+		}
+	}
+}
+
+void restaMatriz(int a[M][N], int b[M][N], int c[M][N], int m, int n)
+{
+	for (int i = 0; i < m; i++)
+	{
+		for (int j = 0; j < n; j++)
+		{
+			c[i][j] = a[i][j] - b[i][j];
+		}
+	}
+}
+
+void multiplicacionMatriz(int a[M][N], int b[M][N], int r[M][N], int m, int n)
+{
+	for (int i = 0; i < m; i++)
+	{
+		for (int j = 0; j < n; j++)
+		{
+			r[i][j] = 0;
+
+			for (int k = 0; k < n; k++)
+			{
+				r[i][j] += a[i][k] * b[k][j];
+			}
+		}
+	}
+}
+
+void multiplicacionMatrizCompuesta(double a[MC][NC], double b[MC][NC], double r[MC][NC])
+{
+	for (int i = 0; i < 4; i++)
+	{
+		for (int j = 0; j < 4; j++)
+		{
+			r[i][j] = 0;
+
+			for (int k = 0; k < 4; k++)
+			{
+				r[i][j] += a[i][k] * b[k][j];
+			}
+		}
+	}
+}
+
+void multiplicacionMatrizPuntos(double a[MC][MC], double b[NC], double r[MC][NC])
+{
+	for (int i = 0; i < 4; i++)
+	{
+		for (int j = 0; j < 4; j++)
+		{
+			r[i][j] = 0;
+
+			for (int k = 0; k < 4; k++)
+			{
+				r[i][j] += a[i][k] * b[j];
+			}
+		}
+	}
+}
+
+void mostrarMatriz(int r[M][N], int m, int n)
+{
+	for (int i = 0; i < m; i++)
+	{
+		for (int j = 0; j < n; j++)
+		{
+			cout << r[i][j] << " ";
+		}
+
+		cout << endl;
+	}
+}
+
+void SumarDosMatriz() {
+	int a[M][N], b[M][N], c[M][N], d[M][N], e[M][N];
+	int mAB = 0, nAB = 0;
+	int mA = 0, nA = 0, mB = 0, nB = 0, mC = 0, nC = 0, mD = 0, nD = 0;
+	bool b1 = false, b2 = false;
+	
+	cout << "SUMAR DOS MATRICES\n" << endl;
+
+	cout << "Ingrese el orden de ambas matrices" << endl;
+	cout << "Filas   : "; cin >> mAB;
+	cout << "Columnas: "; cin >> nAB;
+
+	mA= mAB;
+	nA = mAB;
+	mB = mAB;
+	nB = mAB;
+	
+	cout << "\nIngrese los valores de la matriz A" << endl;
+	llenarMatriz(a, mA, nA);
+
+	cout << "\nIngrese los valores de la matriz B" << endl;
+	llenarMatriz(b, mB, nB);
+
+	cout << "\nLa matriz C es:\n" << endl;
+
+	sumaMatriz(a, b, c, mAB, nAB);
+	mostrarMatriz(c, mAB, nAB);
+
+	_getch();
+}
+
+void RestarDosMatriz() {
+	int a[M][N], b[M][N], c[M][N], d[M][N], e[M][N];
+	int mAB = 0, nAB = 0;
+	int mA = 0, nA = 0, mB = 0, nB = 0, mC = 0, nC = 0, mD = 0, nD = 0;
+	bool b1 = false, b2 = false;
+	
+	cout << "RESTAR DOS MATRICES\n" << endl;
+
+	cout << "Ingrese el orden de ambas matrices" << endl;
+	cout << "Filas   : "; cin >> mAB;
+	cout << "Columnas: "; cin >> nAB;
+
+	mA = mAB;
+	nA = mAB;
+	mB = mAB;
+	nB = mAB;
+	
+	cout << "\nIngrese los valores de la matriz A" << endl;
+	llenarMatriz(a, mA, nA);
+
+	cout << "\nIngrese los valores de la matriz B" << endl;
+	llenarMatriz(b, mB, nB);
+
+	cout << "\nLa matriz C es:\n" << endl;
+
+	restaMatriz(a, b, c, mAB, nAB);
+	mostrarMatriz(c, mAB, nAB);
+
+	_getch();
+}
+
+void MultiplicarDosMatriz() {
+	int a[M][N], b[M][N], c[M][N], d[M][N], e[M][N];
+	int mA = 0, nA = 0, mB = 0, nB = 0, mC = 0, nC = 0, mD = 0, nD = 0;
+	bool b1 = false, b2 = false;
+
+	cout << "MULTIPLICACION DE MATRICES\n" << endl;
+
+	cout << "Ingrese el orden de la matriz A" << endl;
+	cout << "Filas   : "; cin >> mA;
+	cout << "Columnas: "; cin >> nA;
+
+	cout << "\nIngrese el orden de la matriz B" << endl;
+	cout << "Filas   : "; cin >> mB;
+	cout << "Columnas: "; cin >> nB;
+
+	if (nA == mB)
+		b1 = true;
+
+	if (b1)
+	{
+		cout << "\nIngrese los valores de la matriz A" << endl;
+		llenarMatriz(a, mA, nA);
+
+		cout << "\nIngrese los valores de la matriz B" << endl;
+		llenarMatriz(b, mB, nB);
+
+		cout << "\nLa matriz C es:\n" << endl;
+
+		multiplicacionMatriz(a, b, c, mA, nB);
+		mostrarMatriz(c, mA, nA);
+	}
+	else
+		cout << "\nNo se pudo realizar la multiplicacion porque las columnas de A no son iguales a las filas de B" << endl;
+
+	_getch();
+}
+
+void menuMatrices()
+{
+	int a[M][N], b[M][N], c[M][N], d[M][N], e[M][N];
+	int mA = 0, nA = 0, mB = 0, nB = 0, mC = 0, nC = 0, mD = 0, nD = 0;
+	bool b1 = false, b2 = false;
+
+	cout << "SUMA, RESTA Y MULTIPLICACION DE MATRICES\n" << endl;
+
+	cout << "Ingrese el orden de la matriz A" << endl;
+	cout << "Filas   : "; cin >> mA;
+	cout << "Columnas: "; cin >> nA;
+
+	cout << "\nIngrese el orden de la matriz B" << endl;
+	cout << "Filas   : "; cin >> mB;
+	cout << "Columnas: "; cin >> nB;
+
+	cout << "\nIngrese el orden de la matriz C" << endl;
+	cout << "Filas   : "; cin >> mC;
+	cout << "Columnas: "; cin >> nC;
+
+	if (nA == mB)
+		b1 = true;
+
+	if (b1)
+	{
+		if (mA == mC && nB == nC)
+			b2 = true;
+		else
+			cout << "\nNo se pudo realizar la resta porque A * B y C no son del mismo orden" << endl;
+
+		if (b1 && b2)
+		{
+			cout << "\nIngrese los valores de la matriz A" << endl;
+			llenarMatriz(a, mA, nA);
+
+			cout << "\nIngrese los valores de la matriz B" << endl;
+			llenarMatriz(b, mB, nB);
+
+			cout << "\nIngrese los valores de la matriz C" << endl;
+			llenarMatriz(c, mC, nC);
+
+			cout << "\nResolver D = A * B - C:\n" << endl;
+			cout << "La matriz D es:\n" << endl;
+
+			multiplicacionMatriz(a, b, e, nA, mB);
+			restaMatriz(e, c, d, mC, nC);
+			mostrarMatriz(d, mC, nC);
+		}
+	}
+	else
+		cout << "\nNo se pudo realizar la multiplicacion porque las columnas de A no son iguales a las filas de B" << endl;
+
+	_getch();
+}
+
+void traslacionMatriz()
+{
+	int matrizT[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+
+}
+
+double zPerspectiva(double a, double b, double zPersp)
+{
+	double p;
+
+	return p = a * (zPersp / (zPersp - b));
+}
+
+void respuestaMatricesCompuestas(int cant, double puntos[10][4], double puntoAux[10][4], double aux[4][4], double r[4][4], double puntoPerspectiva[10][3], int zPersp)
+{
+	for (int i = 0; i < cant; i++)
+	{
+		puntoAux[0][0] = puntos[i][0];
+		puntoAux[0 + 1][0] = puntos[i][1];
+		puntoAux[0 + 2][0] = puntos[i][2];
+		puntoAux[0 + 3][0] = 1;
+
+		multiplicacionMatrizCompuesta(aux, puntoAux, r);
+
+		cout << "Punto P" << i << " ( " << r[0][0] << " , " << r[1][0] << " , " << r[2][0] << ") " << endl;
+
+		puntoPerspectiva[i][0] = r[0][0];
+		puntoPerspectiva[i][1] = r[1][0];
+		puntoPerspectiva[i][2] = r[2][0];
+	}
+
+	cout << "\nLos puntos con Z perspectiva son:\n" << endl;
+
+	for (int i = 0; i < cant; i++)
+	{
+		cout << "Punto P" << i << " ( " << zPerspectiva(puntoPerspectiva[i][0], puntoPerspectiva[i][2], zPersp) << " , " << zPerspectiva(puntoPerspectiva[i][1], puntoPerspectiva[i][2], zPersp) << ") " << endl;
+	}
+}
+
+void menuMatricesCompuestas()
+{
+	const double PI = 3.14159265359;
+	const int A = 10, B = 4;
+	double puntos[A][B], puntoAux[A][B], puntoPerspectiva[A][B - 1];
+	int cant = 0, zPersp = 0, op = 0;
+	double angulo = 0.0;
+
+	double T[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, S[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+	double rX[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, rY[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 },
+		rZ[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, r[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 },
+		aux[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+
+	for (int i = 0; i < A; i++)
+	{
+		for (int j = 0; j < B; j++)
+		{
+			puntos[i][j] = 0;
+			puntoAux[i][j] = 0;
+		}
+	}
+
+	cout << "MATRICES COMPUESTAS\n" << endl;
+	cout << " Cuantos puntos quiere ingresar?: "; cin >> cant;
+	cout << "\nIngrese los " << cant << " puntos:\n" << endl;
+
+	for (int i = 0; i < cant; i++)
+	{
+		for (int j = 0; j < B - 1; j++)
+		{
+			if (j == 0)
+			{
+				cout << "P" << i + 1 << "x: "; cin >> puntos[i][j];
+			}
+			else if (j == 1)
+			{
+				cout << "P" << i + 1 << "y: "; cin >> puntos[i][j];
+			}
+			else if (j == 2)
+			{
+				cout << "P" << i + 1 << "z: "; cin >> puntos[i][j];
+			}
+		}
+
+		cout << endl;
+	}
+
+	cout << "Ingrese la Z perspectiva: "; cin >> zPersp;
+
+	cout << "\nIngrese el valor de traslacion T: " << endl;
+
+	cout << "Tx: "; cin >> T[0][3];
+	cout << "Ty: "; cin >> T[1][3];
+	cout << "Tz: "; cin >> T[2][3];
+
+	cout << "\nIngrese el angulo de rotacion: "; cin >> angulo;
+
+	angulo = (angulo * PI) / 180;
+
+	rX[1][1] = cos(angulo);
+	rX[1][2] = -sin(angulo);
+	rX[2][1] = sin(angulo);
+	rX[2][2] = cos(angulo);
+
+	rY[0][0] = cos(angulo);
+	rY[0][2] = sin(angulo);
+	rY[2][0] = -sin(angulo);
+	rY[2][2] = cos(angulo);
+
+	rZ[0][0] = cos(angulo);
+	rZ[0][1] = -sin(angulo);
+	rZ[1][0] = sin(angulo);
+	rZ[1][1] = cos(angulo);
+
+	cout << "\nIngrese el valor de la escalacion S: ";
+
+	cout << "\nSx: "; cin >> T[0][0];
+	cout << "Sy: "; cin >> T[1][1];
+	cout << "Sz: "; cin >> T[2][2];
+
+	cout << "\nResolver T * S * P\n" << endl;
+
+	multiplicacionMatrizCompuesta(T, S, aux);
+	respuestaMatricesCompuestas(cant, puntos, puntoAux, aux, r, puntoPerspectiva, zPersp);
+
+	cout << "\nResolver Rz * T * Ry * P\n" << endl;
+
+	multiplicacionMatrizCompuesta(rZ, T, r);
+	multiplicacionMatrizCompuesta(r, rY, aux);
+	respuestaMatricesCompuestas(cant, puntos, puntoAux, aux, r, puntoPerspectiva, zPersp);
+
+	cout << "\nResolver T * Rz * S * P\n" << endl;
+
+	multiplicacionMatrizCompuesta(T, rZ, r);
+	multiplicacionMatrizCompuesta(r, S, aux);
+	respuestaMatricesCompuestas(cant, puntos, puntoAux, aux, r, puntoPerspectiva, zPersp);
+
+	_getch();
+}
+
+void menuRotarSobreVectorParalelo()
+{
+	const int A = 10, B = 4;
+	const double PI = 3.14159265359;
+	int puntos[A][B], vP1[3], vP2[3], v[3], cant = 0;
+	double angulo = 0.0, puntoAux[A][B];
+	bool ejeX = false, ejeY = false, ejeZ = false;
+
+	double T[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, invT[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+	double rX[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, rY[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 },
+		rZ[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, r[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 },
+		aux[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+	double rotacion[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+
+	cout << "ROTAR SOBRE UN VECTOR PARALELO\n" << endl;
+
+	cout << "Ingrese los vectores vP1 y vP2" << endl;
+	cout << "vP1x: "; cin >> vP1[0];
+	cout << "vP1y: "; cin >> vP1[1];
+	cout << "vP1z: "; cin >> vP1[2];
+	cout << "\nvP2x: "; cin >> vP2[0];
+	cout << "vP2y: "; cin >> vP2[1];
+	cout << "vP2z: "; cin >> vP2[2];
+
+	v[0] = vP2[0] - vP1[0];
+	v[1] = vP2[1] - vP1[1];
+	v[2] = vP2[2] - vP1[2];
+
+	T[0][3] = -vP1[0];
+	T[1][3] = -vP1[1];
+	T[2][3] = -vP1[2];
+
+	invT[0][3] = vP1[0];
+	invT[1][3] = vP1[1];
+	invT[2][3] = vP1[2];
+
+	cout << "\nIngrese el angulo de rotacion: "; cin >> angulo;
+
+	cout << "\n Cuantos puntos quiere ingresar?: "; cin >> cant;
+	cout << "\nIngrese los " << cant << " puntos:\n" << endl;
+
+	for (int i = 0; i < cant; i++)
+	{
+		for (int j = 0; j < B - 1; j++)
+		{
+			if (j == 0)
+			{
+				cout << "P" << i + 1 << "x: "; cin >> puntos[i][j];
+			}
+			else if (j == 1)
+			{
+				cout << "P" << i + 1 << "y: "; cin >> puntos[i][j];
+			}
+			else if (j == 2)
+			{
+				cout << "P" << i + 1 << "z: "; cin >> puntos[i][j];
+			}
+		}
+
+		cout << endl;
+	}
+
+	if (v[0] != 0)
+		ejeX = true;
+	else if (v[1] != 0)
+		ejeY = true;
+	else if (v[2] != 0)
+		ejeZ = true;
+
+	if (ejeX)
+	{
+		angulo = (angulo * PI) / 180;
+
+		rotacion[1][1] = cos(angulo);
+		rotacion[1][2] = -sin(angulo);
+		rotacion[2][1] = sin(angulo);
+		rotacion[2][2] = cos(angulo);
+
+		cout << "Rotacion en el eje X\n" << endl;
+	}
+	else if (ejeY)
+	{
+		angulo = (angulo * PI) / 180;
+
+		rotacion[0][0] = cos(angulo);
+		rotacion[0][2] = sin(angulo);
+		rotacion[2][0] = -sin(angulo);
+		rotacion[2][2] = cos(angulo);
+
+		cout << "Rotacion en el eje Y\n" << endl;
+	}
+	else if (ejeZ)
+	{
+		angulo = (angulo * PI) / 180;
+
+		rotacion[0][0] = cos(angulo);
+		rotacion[0][1] = -sin(angulo);
+		rotacion[1][0] = sin(angulo);
+		rotacion[1][1] = cos(angulo);
+
+		cout << "Rotacion en el eje Z\n" << endl;
+	}
+
+	multiplicacionMatrizCompuesta(invT, rotacion, r);
+	multiplicacionMatrizCompuesta(r, T, aux);
+
+	cout << "Los puntos son:\n" << endl;
+
+	for (int i = 0; i < cant; i++)
+	{
+		puntoAux[0][0] = puntos[i][0];
+		puntoAux[0 + 1][0] = puntos[i][1];
+		puntoAux[0 + 2][0] = puntos[i][2];
+		puntoAux[0 + 3][0] = 1;
+
+		multiplicacionMatrizCompuesta(aux, puntoAux, r);
+
+		cout << "Punto P" << i << " ( " << r[0][0] << " , " << r[1][0] << " , " << r[2][0] << " ) " << endl;
+	}
+
+	_getch();
+}
+
+void menuRotarSobreVector()
+{
+	int pv1[3], pv2[3], v[3];
+	double angulo = 0.0;
+	const double PI = 3.14159265359;
+	double T[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, invT[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+	double rX[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, rY[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 },
+		rZ[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 }, r[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 },
+		aux[MC][NC] = { 1,0,0,0, 0,1,0,0, 0,0,1,0, 0,0,0,1 };
+
+	cout << "ROTAR SOBRE UN VECTOR\n" << endl;
+	cout << "Ingrese PV1:\nx: "; cin >> pv1[0];
+	cout << "y: "; cin >> pv1[1];
+	cout << "z: "; cin >> pv1[2];
+
+	cout << "\nIngrese PV2:\nx: "; cin >> pv2[0];
+	cout << "y: "; cin >> pv2[1];
+	cout << "z: "; cin >> pv2[2];
+
+	cout << "\nIngrese el angulo: "; cin >> angulo;
+
+	v[0] = pv2[0] - pv1[0];
+	v[1] = pv2[1] - pv1[1];
+	v[2] = pv2[2] - pv1[2];
+
+	// Vector unitario
+
+	double vU = sqrt((v[0] * v[0]) + (v[1] * v[1]) + (v[2] * v[2]));
+
+	// Componentes
+
+	double a = v[0] / vU, b = v[1] / vU, c = v[2] / vU;
+
+	// Traslaci n
+
+	T[0][3] = -pv1[0];
+	T[1][3] = -pv1[1];
+	T[2][3] = -pv1[2];
+
+	invT[0][3] = pv1[0];
+	invT[1][3] = pv1[1];
+	invT[2][3] = pv1[2];
+
+	// Obtener alfa,  ngulo de rotaci n sobre X
+
+	double d = sqrt((b * b) + (c * c));
+	double alfa = asin(b / d);
+
+	// Obtener beta,  ngulo de rotaci n sobre Y
+
+	double beta = acos(d / (sqrt((a * a) + (d * d))));
+	beta = -beta;
+
+	// Rotar sobre Z
+	// Transformaciones negativas
+
+	angulo = (angulo * PI) / 180;
+
+	double angX = (alfa * 180) / PI;
+	double angY = (beta * 180) / PI;
+	double angZ = (angulo * 180) / PI;
+
+	cout << "\nLa matriz compuesta es: \n" << endl;
+	cout << "-T: ( " << pv1[0] << " , " << pv1[1] << " , " << pv1[2] << " )" << endl;
+	cout << "-Rx: ( " << angX << " )" << endl;
+	cout << "-Ry: ( " << -angY << " )" << endl;
+	cout << "Rz: ( " << angZ << " )" << endl;
+	cout << "Ry: ( " << angY << " )" << endl;
+	cout << "Rx: ( " << -angX << " )" << endl;
+	cout << "T: ( " << -pv1[0] << " , " << -pv1[1] << " , " << -pv1[2] << " )" << endl;
+
+	cout << "\nIngrese el punto: " << endl;
+
+	double punto[4][4];
+
+	cout << "x: "; cin >> punto[0][0];
+	cout << "y: "; cin >> punto[1][0];
+	cout << "z: "; cin >> punto[2][0];
+
+	punto[3][0] = 1;
+
+	rX[1][1] = cos(-alfa);
+	rX[1][2] = -sin(-alfa);
+	rX[2][1] = sin(-alfa);
+	rX[2][2] = cos(-alfa);
+
+	multiplicacionMatrizCompuesta(invT, rX, r);
+
+	rY[0][0] = cos(-beta);
+	rY[0][2] = sin(-beta);
+	rY[2][0] = -sin(-beta);
+	rY[2][2] = cos(-beta);
+
+	multiplicacionMatrizCompuesta(r, rY, aux);
+
+	rZ[0][0] = cos(angulo);
+	rZ[0][1] = -sin(angulo);
+	rZ[1][0] = sin(angulo);
+	rZ[1][1] = cos(angulo);
+
+	multiplicacionMatrizCompuesta(aux, rZ, r);
+
+	rY[0][0] = cos(beta);
+	rY[0][2] = sin(beta);
+	rY[2][0] = -sin(beta);
+	rY[2][2] = cos(beta);
+
+	multiplicacionMatrizCompuesta(r, rY, aux);
+
+	rX[1][1] = cos(alfa);
+	rX[1][2] = -sin(alfa);
+	rX[2][1] = sin(alfa);
+	rX[2][2] = cos(alfa);
+
+	multiplicacionMatrizCompuesta(aux, rX, r);
+
+	multiplicacionMatrizCompuesta(r, T, aux);
+
+	multiplicacionMatrizCompuesta(aux, punto, r);
+
+	cout << "\nEl punto rotado es: " << endl;
+	cout << "\nP ( " << r[0][0] << " , " << r[1][0] << " , " << r[2][0] << " ) " << endl;
+
+	_getch();
+}
+
+void trazoLineas()
+{
+	int punto1[2], punto2[2];
+
+	cout << "BRESENHAM PARA TRAZO DE LINEAS\n" << endl;
+	cout << "Ingrese el primer punto" << endl;
+	cout << "X: "; cin >> punto1[0];
+	cout << "Y: "; cin >> punto1[1];
+
+	cout << "\nIngrese el segundo punto" << endl;
+	cout << "X: "; cin >> punto2[0];
+	cout << "Y: "; cin >> punto2[1];
+
+	cout << "\nEstos son los puntos:\n" << endl;
+
+	cout << "P0" << " ( " << punto1[0] << " , " << punto1[1] << " )" << endl;
+
+	int dx = punto2[0] - punto1[0], dy = punto2[1] - punto1[1];
+	int pasos = dx - 1;
+	int pk = (2 * dy) - dx;
+
+	for (int i = 0; i < pasos + 1; i++)
+	{
+		if (pk < 0)
+		{
+			pk = pk + (2 * dy);
+			punto1[0] = punto1[0] + 1;
+		}
+		else if (pk >= 0)
+		{
+			pk = pk + (2 * dy) - (2 * dx);
+			punto1[0] = punto1[0] + 1;
+			punto1[1] = punto1[1] + 1;
+		}
+
+		cout << "P" << i + 1 << " ( " << punto1[0] << " , " << punto1[1] << " )" << endl;
+	}
+
+	_getch();
+}
+
+void trazoCirculos()
+{
+	int r = 0;
+	int puntoCentro[2];
+	int punto[2] = { 0,0 };
+	int c = 0;
+
+	cout << "BRESENHAM PARA TRAZO DE C RCULOS\n" << endl;
+
+	cout << "Ingrese el radio de la circunferencia" << endl;
+	cout << "r: "; cin >> r;
+
+	cout << "\nIngrese las coordenadas del centro de la circunferencia" << endl;
+	cout << "X: "; cin >> puntoCentro[0];
+	cout << "Y: "; cin >> puntoCentro[1];
+
+	cout << "\nEstos son los puntos:\n" << endl;
+
+	int pk = 1 - r;
+	int puntoInicio[2] = { 0, r };
+
+	punto[0] = puntoInicio[0];
+	punto[1] = puntoInicio[1];
+
+	cout << "P" << c << " ( " << punto[0] + puntoCentro[0] << " , " << punto[1] + puntoCentro[1] << " )" << endl;
+
+	while (punto[0] <= punto[1])
+	{
+		if (pk < 0)
+		{
+			pk = pk + (2 * punto[0]) + 2 + 1;
+			punto[0] = punto[0] + 1;
+		}
+		else if (pk >= 0)
+		{
+			pk = pk + (2 * punto[0]) + 2 + 1 - ((2 * punto[1]) - 2);
+			punto[0] = punto[0] + 1;
+			punto[1] = punto[1] - 1;
+		}
+
+		c++;
+		cout << "P" << c << " ( " << punto[0] + puntoCentro[0] << " , " << punto[1] + puntoCentro[1] << " )" << endl;
+	}
+
+	_getch();
+}
+
+void trazoElipses()
+{
+	int rx = 0, ry = 0, c = 0;
+	int punto[2], puntoC[2];
+
+	cout << "BRESENHAM PARA TRAZO DE ELIPSES\n" << endl;
+
+	cout << "Introduzca rx\nrx: "; cin >> rx;
+	cout << "\nIntroduzca ry\nry: "; cin >> ry;
+	cout << "\nIntroduzca el punto del centro\nx: "; cin >> puntoC[0];
+	cout << "y: "; cin >> puntoC[1];
+
+	punto[0] = 0;
+	punto[1] = ry;
+
+	double p1 = (ry * ry) - ((rx * rx) * ry) + ((rx * rx) / 4);
+	int a = (rx * rx), b = (ry * ry);
+
+	cout << "\nPuntos de la region 1:\n" << endl;
+	cout << "P" << c << " ( " << punto[0] + puntoC[0] << " , " << punto[1] + puntoC[1] << " )" << endl;
+
+	while ((2 * b * punto[0]) <= (2 * a * punto[1]))
+	{
+		if (p1 < 0)
+		{
+			p1 = p1 + ((2 * b * punto[0]) + (2 * b)) + b;
+
+			punto[0] += 1;
+		}
+		else if (p1 >= 0)
+		{
+			p1 = p1 + ((2 * b * punto[0]) + (2 * b)) - ((2 * a * punto[1]) - (2 * a)) + b;
+
+			punto[0] += 1;
+			punto[1] -= 1;
+		}
+
+		c++;
+		cout << "P" << c << " ( " << punto[0] + puntoC[0] << " , " << punto[1] + puntoC[1] << " )" << endl;
+	}
+
+	cout << "\nPuntos de la region 2:\n" << endl;
+
+	double p2 = b * ((punto[0] + 1 / 2) * (punto[0] + 1 / 2)) + (a * (punto[1] - 1) * (punto[1] - 1)) - (a * b);
+
+	while (punto[1] != 0)
+	{
+		if (p2 >= 0)
+		{
+			p2 = p2 - ((2 * a * punto[1]) - (2 * a)) + a;
+
+			punto[1] -= 1;
+		}
+		else if (p2 < 0)
+		{
+			p2 = p2 + ((2 * b * punto[0]) + (2 * b)) - ((2 * a * punto[1]) - (2 * a)) + a;
+
+			punto[0] += 1;
+			punto[1] -= 1;
+		}
+
+		c++;
+		cout << "P" << c << " ( " << punto[0] + puntoC[0] << " , " << punto[1] + puntoC[1] << " )" << endl;
+	}
+
+	_getch();
+}
+
+void cuaterniones() {
+	float Ux = 0, Uy = 0, Uz = 0;
+	float magnitud = 0;
+	float s = 0;
+	float angCoseno = 0;
+	float Coseno = 0;
+	angCoseno = ((angulo / 2) * pi) / 180;
+	s = cos(angCoseno);
+
+	magnitud = sqrt((puntosABC[0] * puntosABC[0]) + (puntosABC[1] * puntosABC[1]) + (puntosABC[2] * puntosABC[2]));
+	Ux = (puntosABC[0] / magnitud) * (sin(angCoseno));
+	if (Ux < 0.00001) {
+		Ux = 0;
+	}
+
+	Uy = (puntosABC[1] / magnitud) * (sin(angCoseno));
+	if (Uy < 0.00001) {
+		Uy = 0;
+	}
+
+	Uz = (puntosABC[2] / magnitud) * (sin(angCoseno));
+	if (Uz < 0.00001) {
+		Uz = 0;
+	}
+
+	matrizQuaterniones[0][0] = 1 - (2 * (Uy * Uy)) - (2 * (Uz * Uz));
+	matrizQuaterniones[0][1] = (2 * (Ux * Uy)) - (2 * s * Uz);
+	matrizQuaterniones[0][2] = (2 * Ux * Uz) + (2 * s * Uy);
+	matrizQuaterniones[0][3] = 0;
+
+	matrizQuaterniones[1][0] = (2 * (Ux * Uy)) + (2 * s * Uz);
+	matrizQuaterniones[1][1] = 1 - (2 * (Ux * Ux)) - (2 * (Uz * Uz));
+	matrizQuaterniones[1][2] = (2 * Uy * Uz) - (2 * s * Ux);
+	matrizQuaterniones[1][3] = 0;
+
+	matrizQuaterniones[2][0] = (2 * Ux * Uz) - (2 * s * Uy);
+	matrizQuaterniones[2][1] = (2 * Uy * Uz) + (2 * s * Ux);
+	matrizQuaterniones[2][2] = 1 - (2 * (Ux * Ux)) - (2 * (Uy * Uy));
+	matrizQuaterniones[2][3] = 0;
+
+	matrizQuaterniones[3][0] = 0;
+	matrizQuaterniones[3][1] = 0;
+	matrizQuaterniones[3][2] = 0;
+	matrizQuaterniones[3][3] = 1;
+
+	cout << "\nLa matriz por cuaterniones es:\n" << endl;
+
+	for (int i = 0; i < 4; i++) {
+		for (int j = 0; j < 4; j++) {
+			cout << "  " << fixed << setprecision(4) << matrizQuaterniones[i][j];
+		}
+		cout << endl;
+	}
+}
+
+bool esNumero(char numMatrizDatos[]) {
+	bool banderaPunto = false;
+	for (int i = 0; i < strlen(numMatrizDatos); i++) {
+		if (!isdigit(numMatrizDatos[i])) {
+			if (numMatrizDatos[i] != '.') {
+				return false;
+			}
+			else {
+				if (banderaPunto) return false;
+				banderaPunto = true;
+			}
+		}
+	}
+	return true;
+}
+
+float fraccionesMatrizDatos(char numMatrizDatos[]) {
+	string xStr(numMatrizDatos), antesFraccion, postFraccion;
+	int largo = 0, varQueCuenta = 0, posSimFrac = 0;
+	float antesFracFloat = 0, postFracFloat = 0;
+	bool simboloFraccion = false;
+	largo = strlen(numMatrizDatos);
+
+	for (int i = 0; i < largo; i++) {
+		if (numMatrizDatos[i] >= '0' && numMatrizDatos[i] <= '9' || numMatrizDatos[i] == '.' || numMatrizDatos[i] == '-' || numMatrizDatos[i] == '/') {
+			if (numMatrizDatos[i] == '/' && simboloFraccion == false) {
+				antesFraccion = xStr.substr(0, i);
+				antesFracFloat = strtof(antesFraccion.c_str(), nullptr);
+				posSimFrac = i + 1;
+			}
+		}
+	}
+	postFraccion = xStr.substr(posSimFrac, (largo - posSimFrac));
+	postFracFloat = strtof(postFraccion.c_str(), nullptr);
+	cout << numMatrizDatos << " || " << antesFracFloat << " || " << postFracFloat << endl << endl;
+	float numeroFloat = antesFracFloat / postFracFloat;
+	return numeroFloat;
+}
+
+void matrizxPunto(int cantidad, float puntos[4][4][10], float matriz[4][4]) {
+	int contador = 0;
+	float puntosOriginales[4][4][10];
+
+	for (int z = 0; z < 10; z++) {
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < 4; j++) {
+				puntosOriginales[i][j][z] = 0;
+				puntos[i][j][z] = 0;
+			}
+		}
+	}
+
+	for (int i = 0; i < cantidad; i++) {
+		cout << "\nIngrese los puntos x, y, z:" << endl;
+		cout << "x: ";
+		cin >> numMatriz;
+		if (esNumero(numMatriz)) {
+			puntosOriginales[0][0][contador] = atof(numMatriz);
+		}
+		else {
+			puntosOriginales[0][0][contador] = fraccionesMatrizDatos(numMatriz);
+		}
+
+		cout << "y: ";
+		cin >> numMatriz;
+		if (esNumero(numMatriz)) {
+			puntosOriginales[1][0][contador] = atof(numMatriz);
+		}
+		else {
+			puntosOriginales[1][0][contador] = fraccionesMatrizDatos(numMatriz);
+		}
+		cout << "z: ";
+		cin >> numMatriz;
+		if (esNumero(numMatriz)) {
+			puntosOriginales[2][0][contador] = atof(numMatriz);
+		}
+		else {
+			puntosOriginales[2][0][contador] = fraccionesMatrizDatos(numMatriz);
+		}
+		cout << endl;
+		puntosOriginales[3][0][contador] = 1;
+
+		for (int i = 0; i < 4; i++) {
+			for (int j = 0; j < 4; j++) {
+				for (int z = 0; z < 4; z++) {
+					puntos[i][j][contador] += matriz[i][z] * puntosOriginales[z][j][contador];
+				}
+			}
+		}
+		contador++;
+	}
+
+	//system("cls");
+	contador = 0;
+
+	int x = 0, y = 0, z = 0;
+
+	for (int i = 0; i < cantidad; i++) {
+
+		x = puntosOriginales[0][0][contador];
+		y = puntosOriginales[1][0][contador];
+		z = puntosOriginales[2][0][contador];
+
+		cout << "Punto original: " << endl;
+		cout << "\n(" << x << ", " << y << ", " << z << ")" << endl;
+		cout << "\nPunto transformado: " << endl;
+		cout << "\n(" << puntos[0][0][contador] << ", " << puntos[1][0][contador] << ", " << puntos[2][0][contador] << ")" << endl;
+		contador++;
+	}
+
+	_getch();
+	system("cls");
+
+}
+
+void menuCuaterniones() {
+	cout << "ROTACION POR CUATERNIONES\n" << endl;
+	cout << "Ingrese los puntos del vector < x, y, z >" << endl;
+	cout << "x: ";
+	cin >> numMatriz;
+	if (esNumero(numMatriz)) {
+		puntosABC[0] = atof(numMatriz);
+	}
+	else {
+		puntosABC[0] = fraccionesMatrizDatos(numMatriz);
+	}
+
+	cout << "y: ";
+	cin >> numMatriz;
+	if (esNumero(numMatriz)) {
+		puntosABC[1] = atof(numMatriz);
+	}
+	else {
+		puntosABC[1] = fraccionesMatrizDatos(numMatriz);
+	}
+
+	cout << "z: ";
+	cin >> numMatriz;
+	if (esNumero(numMatriz)) {
+		puntosABC[2] = atof(numMatriz);
+	}
+	else {
+		puntosABC[2] = fraccionesMatrizDatos(numMatriz);
+	}
+	cout << endl;
+	cout << "Ingrese el angulo: ";
+	cin >> angulo;
+
+	cuaterniones();
+
+	cout << "\n Por cuantos puntos desea multiplicar la matriz? ";
+	cin >> cantidad;
+
+	matrizxPunto(cantidad, puntos, matrizQuaterniones);
+}
+
+void menuPrincipal()
+{
+	bool ciclo = true;
+	short opcion = 0;
+
+	setlocale(LC_ALL, "spanish");
+
+	while (ciclo)
+	{
+		cout << "PROYECTO FINAL MV2\n" << endl;
+		cout << "Seleccione una opcion\n" << endl;
+
+		cout << "1) Suma de Matrices" << endl;
+		cout << "2) Resta de Matrices" << endl;
+		cout << "3) Multiplicacion de Matrices" << endl;
+		cout << "4) Matrices (D = A * B - C)" << endl;
+		cout << "5) Matrices compuestas" << endl;
+		cout << "6) Rotacion sobre vector paralelo" << endl;
+		cout << "7) Rotacion con cuaterniones" << endl;
+		cout << "8) Rotar sobre vector" << endl;
+		cout << "9) Bresenham para trazo de lineas" << endl;
+		cout << "10) Bresenham para trazo de circulos" << endl;
+		cout << "11) Bresenham para trazo de elipses" << endl;
+		cout << "12) Salir de la aplicacion\n" << endl;
+
+		cout << "Opcion: "; cin >> opcion;
+
+		system("CLS");
+
+		switch (opcion)
+		{
+		case 1:
+			SumarDosMatriz();
+			break;
+		case 2:
+			RestarDosMatriz();
+			break;
+		case 3:
+			MultiplicarDosMatriz();
+			break;
+		case 4:
+			menuMatrices();
+			break;
+
+		case 5:
+			menuMatricesCompuestas();
+			break;
+
+		case 6:
+			menuRotarSobreVectorParalelo();
+			break;
+
+		case 7:
+			menuCuaterniones();
+			break;
+
+		case 8:
+			menuRotarSobreVector();
+			break;
+
+		case 9:
+			trazoLineas();
+			break;
+
+		case 10:
+			trazoCirculos();
+			break;
+
+		case 11:
+			trazoElipses();
+			break;
+
+		case 12:
+			ciclo = false;
+			break;
+		}
+
+		system("CLS");
+	}
+}
+
+void main()
+{
+	menuPrincipal();
+}
